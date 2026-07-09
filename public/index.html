@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rematrícula</title>
+<style>
+  :root {
+    --azul: #1849a9; --azul-escuro: #10316e; --azul-claro: #eaf2ff;
+    --amarelo: #ffc72c; --amarelo-escuro: #e0a800;
+    --texto: #1c2b3a; --cinza: #64748b; --borda: #cbd8ea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, Arial, sans-serif; margin: 0; padding: 24px 16px;
+    color: var(--texto);
+    background: linear-gradient(160deg, var(--azul-escuro) 0%, var(--azul) 45%, #3b70d4 100%);
+    min-height: 100vh;
+  }
+  .container { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(8, 25, 60, .35); }
+  .topo { background: var(--azul-escuro); color: #fff; padding: 30px 34px 24px; position: relative; }
+  .topo::after { content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--amarelo); }
+  .topo h1 { margin: 0; font-size: 1.45rem; line-height: 1.3; }
+  .topo p { margin: 8px 0 0; color: #c6d6f2; font-size: .92rem; }
+  .conteudo { padding: 30px 34px 36px; }
+  h2 {
+    font-size: 1rem; text-transform: uppercase; letter-spacing: .4px; color: var(--azul-escuro);
+    background: var(--azul-claro); border-left: 5px solid var(--amarelo);
+    padding: 11px 14px; border-radius: 8px; margin: 30px 0 6px;
+  }
+  h2:first-child { margin-top: 0; }
+  label { display: block; font-weight: 600; font-size: .87rem; margin: 14px 0 5px; color: var(--azul-escuro); }
+  input[type=text], input[type=tel], input[type=email], input[type=date], select, textarea {
+    width: 100%; padding: 11px 12px; border: 1.5px solid var(--borda); border-radius: 9px;
+    font-size: .95rem; background: #fbfdff; transition: border .15s, box-shadow .15s; color: var(--texto);
+  }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgba(24, 73, 169, .15); background: #fff; }
+  textarea { min-height: 74px; resize: vertical; }
+  .linha { display: flex; gap: 14px; flex-wrap: wrap; }
+  .linha > div { flex: 1; min-width: 165px; }
+  .radios { display: flex; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+  .radios label {
+    font-weight: 500; display: flex; align-items: center; gap: 8px; margin: 0;
+    border: 1.5px solid var(--borda); border-radius: 999px; padding: 9px 18px; cursor: pointer;
+    color: var(--texto); transition: all .15s; background: #fbfdff;
+  }
+  .radios label:has(input:checked) { background: var(--azul); border-color: var(--azul); color: #fff; }
+  .radios input[type=radio] { accent-color: var(--amarelo); }
+  .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 4px; margin-top: 8px; }
+  .checks label { font-weight: 400; display: flex; align-items: center; gap: 8px; margin: 3px 0; color: var(--texto); }
+  .checks input[type=checkbox] { accent-color: var(--azul); width: 17px; height: 17px; }
+  .cond { display: none; margin-top: 10px; padding: 14px 16px; background: var(--azul-claro); border-left: 4px solid var(--azul); border-radius: 8px; }
+  .cond.aberto { display: block; }
+  .cond label:first-child { margin-top: 0; }
+  .obs { font-size: .8rem; color: var(--cinza); font-style: italic; }
+  .dica-cep { font-size: .78rem; color: var(--azul); margin-top: 4px; display: none; }
+  .toggle-linha { display: flex; align-items: center; gap: 10px; margin-top: 14px; background: var(--azul-claro); padding: 12px 14px; border-radius: 9px; }
+  .toggle-linha input { width: 18px; height: 18px; accent-color: var(--azul); }
+  .toggle-linha label { margin: 0; font-weight: 600; }
+  .termo-box {
+    max-height: 210px; overflow-y: auto; border: 1.5px solid var(--borda); border-radius: 10px;
+    padding: 14px; font-size: .82rem; background: #fbfdff; margin-top: 10px; text-align: justify; color: var(--cinza);
+  }
+  button[type=submit] {
+    width: 100%; margin-top: 32px; padding: 16px; font-size: 1.08rem; font-weight: 800;
+    color: var(--azul-escuro); background: var(--amarelo); border: none; border-radius: 12px; cursor: pointer;
+    text-transform: uppercase; letter-spacing: .4px; transition: all .15s;
+    box-shadow: 0 6px 18px rgba(255, 199, 44, .4);
+  }
+  button[type=submit]:hover { background: var(--amarelo-escuro); transform: translateY(-1px); }
+  button[type=submit]:disabled { background: #d8dee9; color: #8a94a6; cursor: wait; box-shadow: none; transform: none; }
+  .erro { color: #c62828; font-weight: 600; margin-top: 14px; display: none; }
+  .overlay {
+    display: none; position: fixed; inset: 0; z-index: 999; background: rgba(16, 49, 110, .94);
+    align-items: center; justify-content: center; padding: 20px;
+  }
+  .overlay.aberto { display: flex; }
+  .overlay .caixa { background: #fff; border-radius: 18px; padding: 44px 36px; max-width: 420px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .overlay .icone { width: 74px; height: 74px; border-radius: 50%; background: var(--azul-claro); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin: 0 auto 18px; }
+  .overlay h2 { background: none; border: none; text-transform: none; margin: 0 0 10px; padding: 0; font-size: 1.2rem; }
+  .overlay p { margin: 6px 0; color: var(--cinza); }
+  .overlay .aviso { color: #b45309; font-weight: 700; font-size: .88rem; margin-top: 14px; }
+  .overlay a { color: var(--azul); font-weight: 600; }
+  .spinner {
+    width: 54px; height: 54px; margin: 0 auto 18px; border-radius: 50%;
+    border: 5px solid var(--azul-claro); border-top-color: var(--azul); animation: girar 0.8s linear infinite;
+  }
+  @keyframes girar { to { transform: rotate(360deg); } }
+  @media (max-width: 560px) { .conteudo, .topo { padding-left: 20px; padding-right: 20px; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="topo">
+    <h1>Rematrícula</h1>
+    <p>Preencha os dados abaixo para renovar a matrícula. Ao concluir, você será direcionado para assinar o contrato digitalmente.</p>
+  </div>
+  <div class="conteudo">
+
+  <form id="formulario">
+
+    <h2>Dados do(a) Aluno(a)</h2>
+    <div class="linha">
+      <div style="flex:2"><label>Nome completo do(a) aluno(a) *</label><input type="text" name="aluno_nomealuno" required></div>
+      <div><label>Data de nascimento *</label><input type="date" name="aluno_nascimento" required></div>
+      <div><label>Sexo *</label><select name="aluno_sexo" required><option value="">Selecione</option><option>Masculino</option><option>Feminino</option></select></div>
+    </div>
+    <div class="linha">
+      <div><label>N.º de matrícula atual</label><input type="text" name="aluno_matriculaanterior" placeholder="Se souber"></div>
+      <div><label>Série/ano atual</label><input type="text" name="aluno_serieatual" placeholder="Ex.: 8.º ano"></div>
+    </div>
+    <div class="linha">
+      <div><label>Série/ano que irá cursar *</label>
+        <select name="aluno_serienova" required>
+          <option value="">Selecione</option>
+          <option>Educação Infantil</option>
+          <option>1.º ano</option><option>2.º ano</option><option>3.º ano</option>
+          <option>4.º ano</option><option>5.º ano</option><option>6.º ano</option>
+          <option>7.º ano</option><option>8.º ano</option><option>9.º ano</option>
+          <option>1.ª série EM</option><option>2.ª série EM</option><option>3.ª série EM</option>
+        </select>
+      </div>
+      <div><label>Turno *</label>
+        <select name="aluno_turno" required>
+          <option value="">Selecione</option>
+          <option>Manhã</option><option>Tarde</option><option>Integral</option>
+        </select>
+      </div>
+    </div>
+    <div class="linha">
+      <div><label>Tipo sanguíneo e fator RH</label><select name="aluno_tiposg"><option value="">Não sei informar</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select></div>
+      <div><label>Plano de saúde</label><input type="text" name="aluno_planodesaude" placeholder="Ex.: Unimed"></div>
+    </div>
+    <div class="linha">
+      <div><label>Tipo do plano</label><input type="text" name="aluno_planotipo"></div>
+      <div><label>N.º da carteira</label><input type="text" name="aluno_planonumero"></div>
+    </div>
+    <div class="linha">
+      <div><label>Médico(a)</label><input type="text" name="aluno_medico"></div>
+      <div><label>Telefone(s) do médico</label><input type="tel" name="aluno_medicotel"></div>
+    </div>
+
+    <h2>Dados do Responsável Legal</h2>
+    <div class="linha">
+      <div style="flex:2"><label>Nome completo *</label><input type="text" name="respa_nome" required></div>
+      <div><label>CPF *</label><input type="text" name="respa_cpf" required placeholder="000.000.000-00"></div>
+    </div>
+    <div class="linha">
+      <div><label>RG *</label><input type="text" name="respa_rg" required></div>
+      <div><label>Órgão expedidor *</label><input type="text" name="respa_expedidor" required placeholder="Ex.: DETRAN-RJ"></div>
+    </div>
+    <div class="linha">
+      <div><label>Telefone *</label><input type="tel" name="respa_telefone" required></div>
+      <div><label>E-mail *</label><input type="email" name="respa_email" required></div>
+    </div>
+    <div class="linha">
+      <div style="max-width:200px"><label>CEP *</label><input type="text" name="respa_cep" id="campo-cep" required placeholder="00000-000" maxlength="9" inputmode="numeric"><span class="dica-cep" id="dica-cep">🔎 Buscando endereço...</span></div>
+      <div><label>Cidade *</label><input type="text" name="respa_cidade" id="campo-cidade" required></div>
+      <div style="max-width:120px"><label>UF *</label><select name="respa_uf" id="campo-uf" required><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+    </div>
+    <label>Endereço (rua, número, complemento, bairro) *</label><input type="text" name="respa_endereco" id="campo-endereco" required placeholder="Preenchido automático pelo CEP — complete com o número">
+
+    <h2>Responsável Financeiro (Contratante)</h2>
+    <p class="obs">É quem assume a responsabilidade pelo pagamento das mensalidades e assina o contrato.</p>
+    <div class="toggle-linha">
+      <input type="checkbox" id="fin-mesmo" name="fin_mesmo" checked>
+      <label for="fin-mesmo" style="margin:0">O responsável financeiro é o mesmo responsável legal acima</label>
+    </div>
+    <div id="bloco-financeiro" style="display:none">
+      <div class="linha">
+        <div style="flex:2"><label>Nome completo *</label><input type="text" name="fin_nome"></div>
+        <div><label>CPF *</label><input type="text" name="fin_cpf" placeholder="000.000.000-00"></div>
+      </div>
+      <div class="linha">
+        <div><label>RG *</label><input type="text" name="fin_rg"></div>
+        <div><label>Órgão expedidor *</label><input type="text" name="fin_expedidor" placeholder="Ex.: DETRAN-RJ"></div>
+        <div><label>Profissão</label><input type="text" name="fin_profissao"></div>
+      </div>
+      <div class="linha">
+        <div><label>Telefone *</label><input type="tel" name="fin_telefone"></div>
+        <div><label>E-mail *</label><input type="email" name="fin_email"></div>
+      </div>
+      <div class="linha">
+        <div style="max-width:200px"><label>CEP *</label><input type="text" name="fin_cep" id="fin-cep" placeholder="00000-000" maxlength="9" inputmode="numeric"></div>
+        <div><label>Cidade *</label><input type="text" name="fin_cidade" id="fin-cidade"></div>
+        <div style="max-width:120px"><label>UF *</label><select name="fin_uf" id="fin-uf"><option value="">UF</option><option>AC</option><option>AL</option><option>AP</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MT</option><option>MS</option><option>MG</option><option>PA</option><option>PB</option><option>PR</option><option>PE</option><option>PI</option><option>RJ</option><option>RN</option><option>RS</option><option>RO</option><option>RR</option><option>SC</option><option>SP</option><option>SE</option><option>TO</option></select></div>
+      </div>
+      <label>Endereço (rua, número, complemento, bairro) *</label><input type="text" name="fin_endereco" id="fin-endereco" placeholder="Preenchido automático pelo CEP — complete com o número">
+    </div>
+
+    <h2>Forma de Pagamento</h2>
+    <div class="linha">
+      <div><label>Valor da mensalidade *</label><input type="text" name="pagamento_valor" required placeholder="Ex.: R$ 1.500,00"></div>
+      <div><label>Número de parcelas *</label>
+        <select name="pagamento_parcelas" required>
+          <option value="">Selecione</option>
+          <option>12x</option><option>11x</option><option>10x</option><option>1x (anual à vista)</option>
+        </select>
+      </div>
+      <div><label>Dia de vencimento *</label>
+        <select name="pagamento_vencimento" required>
+          <option value="">Selecione</option>
+          <option>Dia 05</option><option>Dia 10</option><option>Dia 15</option><option>Dia 20</option>
+        </select>
+      </div>
+    </div>
+    <label>Forma de cobrança *</label>
+    <select name="pagamento_forma" id="pagamento-forma" required>
+      <option value="">Selecione</option>
+      <option>Boleto bancário</option>
+      <option>Cartão de crédito recorrente</option>
+      <option>Débito automático em conta</option>
+    </select>
+    <div class="cond" id="bloco-debito">
+      <label>Banco *</label><input type="text" name="debito_banco">
+      <div class="linha">
+        <div><label>Agência *</label><input type="text" name="debito_agencia"></div>
+        <div><label>Conta *</label><input type="text" name="debito_conta"></div>
+      </div>
+      <label>Titular da conta *</label><input type="text" name="debito_titular">
+    </div>
+    <label>Deseja concorrer ao desconto de pontualidade (quando aplicável)? *</label>
+    <div class="radios"><label><input type="radio" name="pagamento_desconto" value="sim" required> Sim</label><label><input type="radio" name="pagamento_desconto" value="nao"> Não</label></div>
+
+    <h2>Contatos de Emergência</h2>
+    <p class="obs">Em situação de emergência, não sendo localizados os pais ou responsáveis, procurar:</p>
+    <div class="linha">
+      <div><label>Nome 1 *</label><input type="text" name="parentesco1_nome" required></div>
+      <div><label>Parentesco *</label><input type="text" name="parentesco1_tipo" required></div>
+      <div><label>Telefone *</label><input type="tel" name="parentesco1_tel" required></div>
+    </div>
+    <div class="linha">
+      <div><label>Nome 2</label><input type="text" name="parentesco2_nome"></div>
+      <div><label>Parentesco</label><input type="text" name="parentesco2_tipo"></div>
+      <div><label>Telefone</label><input type="tel" name="parentesco2_tel"></div>
+    </div>
+
+    <h2>Informações de Saúde</h2>
+
+    <label>1) Em caso de febre alta, ministrar:</label>
+    <div class="linha">
+      <div><input type="text" name="aluno_febre" placeholder="Medicamento"></div>
+      <div><input type="text" name="aluno_febreremedio" placeholder="Dosagem"></div>
+    </div>
+
+    <label>2) Faz uso regular de algum medicamento? *</label>
+    <div class="radios"><label><input type="radio" name="medicamentosn" value="sim" required> Sim</label><label><input type="radio" name="medicamentosn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="medicamentosn"><label>Qual(ais)?</label><input type="text" name="aluno_medicamento"></div>
+
+    <label>3) Faz algum tipo de tratamento médico? *</label>
+    <div class="radios"><label><input type="radio" name="tratamentosn" value="sim" required> Sim</label><label><input type="radio" name="tratamentosn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="tratamentosn"><label>Qual(ais)?</label><input type="text" name="tratamento_qual"></div>
+
+    <label>4) É alérgico(a)? *</label>
+    <div class="radios"><label><input type="radio" name="alergicosn" value="sim" required> Sim</label><label><input type="radio" name="alergicosn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="alergicosn"><label>Especificar (medicamentos, alimentos, etc.)</label><input type="text" name="alergico_texto"></div>
+
+    <label>5) Já contraiu alguma doença contagiosa? *</label>
+    <div class="radios"><label><input type="radio" name="doencacontagiosasn" value="sim" required> Sim</label><label><input type="radio" name="doencacontagiosasn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="doencacontagiosasn">
+      <div class="checks">
+        <label><input type="checkbox" name="doencas_contagiosas" value="Catapora"> Catapora</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="Caxumba"> Caxumba</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="Sarampo"> Sarampo</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="Rubéola"> Rubéola</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="Coqueluche"> Coqueluche</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="Meningite"> Meningite</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="Hepatite"> Hepatite</label>
+        <label><input type="checkbox" name="doencas_contagiosas" value="COVID-19"> COVID-19</label>
+      </div>
+      <div class="linha">
+        <div><label>Outras</label><input type="text" name="doenca_outras"></div>
+        <div><label>Quando?</label><input type="text" name="doencas_quando"></div>
+      </div>
+    </div>
+
+    <label>6) Possui doença congênita? *</label>
+    <div class="radios"><label><input type="radio" name="doencacongenitasn" value="sim" required> Sim</label><label><input type="radio" name="doencacongenitasn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="doencacongenitasn"><label>Qual?</label><input type="text" name="doencacongenita_qual"></div>
+
+    <label>7) Possui alguma doença crônica? *</label>
+    <div class="radios"><label><input type="radio" name="doencacronicasn" value="sim" required> Sim</label><label><input type="radio" name="doencacronicasn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="doencacronicasn">
+      <div class="checks">
+        <label><input type="checkbox" name="doencas_cronicas" value="Asma / Bronquite"> Asma / Bronquite</label>
+        <label><input type="checkbox" name="doencas_cronicas" value="Diabetes"> Diabetes</label>
+        <label><input type="checkbox" name="doencas_cronicas" value="Epilepsia / Convulsões"> Epilepsia / Convulsões</label>
+        <label><input type="checkbox" name="doencas_cronicas" value="Cardiopatia"> Cardiopatia</label>
+        <label><input type="checkbox" name="doencas_cronicas" value="Anemia"> Anemia</label>
+      </div>
+      <label>Dependente de insulina?</label>
+      <div class="radios"><label><input type="radio" name="insulinasn" value="sim"> Sim</label><label><input type="radio" name="insulinasn" value="nao" checked> Não</label></div>
+      <label>Outras</label><input type="text" name="cronica_outras">
+    </div>
+
+    <label>8) O(A) aluno(a) apresenta alguma condição especial? *</label>
+    <div class="radios"><label><input type="radio" name="condicaoespecialsn" value="sim" required> Sim</label><label><input type="radio" name="condicaoespecialsn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="condicaoespecialsn">
+      <div class="checks">
+        <label><input type="checkbox" name="condicoes" value="Autismo"> Autismo</label>
+        <label><input type="checkbox" name="condicoes" value="Déficit de Atenção (TDAH)"> Déficit de Atenção (TDAH)</label>
+        <label><input type="checkbox" name="condicoes" value="Dislexia"> Dislexia</label>
+        <label><input type="checkbox" name="condicoes" value="Hiperatividade"> Hiperatividade</label>
+        <label><input type="checkbox" name="condicoes" value="Deficiência Auditiva"> Deficiência Auditiva</label>
+        <label><input type="checkbox" name="condicoes" value="Deficiência Visual"> Deficiência Visual</label>
+        <label><input type="checkbox" name="condicoes" value="Deficiência Física"> Deficiência Física</label>
+      </div>
+      <label>Outras condições que requeiram cuidados especiais — especificar</label><input type="text" name="condicao_especificar">
+      <p class="obs">É indispensável e obrigatória a apresentação do laudo médico.</p>
+    </div>
+
+    <label>9) Faz algum destes atendimentos? *</label>
+    <div class="radios"><label><input type="radio" name="atendimentosn" value="sim" required> Sim</label><label><input type="radio" name="atendimentosn" value="nao"> Não</label></div>
+    <div class="cond" data-cond="atendimentosn">
+      <div class="checks">
+        <label><input type="checkbox" name="atendimentos" value="Fonoaudiólogo"> Fonoaudiólogo</label>
+        <label><input type="checkbox" name="atendimentos" value="Psicólogo"> Psicólogo</label>
+        <label><input type="checkbox" name="atendimentos" value="Psicopedagogo"> Psicopedagogo</label>
+        <label><input type="checkbox" name="atendimentos" value="Terapeuta Ocupacional"> Terapeuta Ocupacional</label>
+      </div>
+      <label>Há quanto tempo?</label><input type="text" name="atendimento_tempo">
+      <p class="obs">Caso positivo, fornecer ao Colégio a avaliação do profissional.</p>
+    </div>
+
+    <label>10) Outras informações consideradas importantes pelo responsável</label>
+    <textarea name="outras_informacoes"></textarea>
+
+    <label>11) Em caso de urgência, para qual hospital o(a) aluno(a) poderá ser levado(a) preferencialmente?</label>
+    <input type="text" name="hospital_preferencia">
+
+    <label>O(A) aluno(a) possui deficiência ou doença que o(a) impeça de participar de atividade física, esportiva ou recreativa? *</label>
+    <div class="radios"><label><input type="radio" name="atividadefisicasn" value="sim" required> Sim, possui</label><label><input type="radio" name="atividadefisicasn" value="nao"> Não possui</label></div>
+
+    <h2>Autorização de Uso de Nome, Imagem, Voz e Tarefas Pedagógicas</h2>
+    <div class="termo-box">
+      Pelo presente instrumento, o responsável legal acima identificado autoriza (ou não) o COLÉGIO OBJETIVO CAMBOINHAS (INSTITUTO CULTURAL AUTOR DA VIDA LTDA., CNPJ 22.477.568/0001-30) a, a qualquer tempo, efetuar a captura, guarda, manipulação, edição e uso da imagem, voz e tarefas pedagógicas do(a) aluno(a), para fins de identificação, registro de atividades, acervo histórico, uso institucional, educativo e social, incluindo eventos do calendário escolar, divulgação nos perfis oficiais e mídias sociais, website, intranet, quadro de avisos, revista e/ou jornal escolar, vídeos para pais e responsáveis, entre outros conteúdos produzidos em razão da atividade educacional. A autorização é concedida a título gratuito, em todo o território nacional e no exterior, nos termos da LGPD (Lei nº 13.709/2018). O texto integral constará no documento a ser assinado.
+    </div>
+    <label style="margin-top:16px;">Sua decisão: *</label>
+    <div class="radios">
+      <label><input type="radio" name="autoriza" value="sim" required> ✅ AUTORIZO</label>
+      <label><input type="radio" name="autoriza" value="nao"> ❌ NÃO AUTORIZO</label>
+    </div>
+
+    <h2>Contrato de Rematrícula</h2>
+    <div class="termo-box">
+      Ao concluir este formulário, o responsável financeiro declara estar ciente e de acordo com os termos do Contrato de Prestação de Serviços Educacionais referente ao ano letivo seguinte, incluindo valores, forma de pagamento e condições de reajuste e cancelamento, cujo texto integral constará no documento a ser assinado.
+    </div>
+    <div class="toggle-linha">
+      <input type="checkbox" id="aceite-contrato" name="aceite_contrato" required>
+      <label for="aceite-contrato" style="margin:0">Li e concordo com os termos do contrato de rematrícula *</label>
+    </div>
+
+    <button type="submit" id="botao">Concluir e assinar contrato</button>
+    <p class="erro" id="erro"></p>
+  </form>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="caixa">
+    <div id="overlay-carregando">
+      <div class="spinner"></div>
+      <h2>Gerando seu documento...</h2>
+      <p>Isso pode levar alguns segundos.</p>
+      <p class="aviso">⚠️ Não feche nem atualize esta página.</p>
+    </div>
+    <div id="overlay-sucesso" style="display:none">
+      <div class="spinner"></div>
+      <h2>Aguarde, abrindo a assinatura...</h2>
+      <p>Você está sendo direcionado para assinar o documento.</p>
+      <p class="aviso">⚠️ Não feche esta página.</p>
+      <p><a id="link-assinatura" href="#">Clique aqui se não abrir automaticamente</a></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== CEP: busca automática de endereço (ViaCEP) =====
+  function ligarBuscaCep(idCep, idCidade, idUf, idEndereco, idDica) {
+    var campoCep = document.getElementById(idCep);
+    var dicaCep = idDica ? document.getElementById(idDica) : null;
+    campoCep.addEventListener('input', async function () {
+      var d = campoCep.value.replace(/\D/g, '').slice(0, 8);
+      campoCep.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+      if (d.length !== 8) return;
+      if (dicaCep) dicaCep.style.display = 'inline';
+      try {
+        var r = await fetch('https://viacep.com.br/ws/' + d + '/json/');
+        var e = await r.json();
+        if (!e.erro) {
+          var endereco = [e.logradouro, e.bairro].filter(Boolean).join(', ');
+          var campoEndereco = document.getElementById(idEndereco);
+          if (endereco) campoEndereco.value = endereco + ', nº ';
+          if (e.localidade) document.getElementById(idCidade).value = e.localidade;
+          if (e.uf) document.getElementById(idUf).value = e.uf;
+          if (endereco) campoEndereco.focus();
+        }
+      } catch (err) { /* se falhar, preenche manualmente */ }
+      if (dicaCep) dicaCep.style.display = 'none';
+    });
+  }
+  ligarBuscaCep('campo-cep', 'campo-cidade', 'campo-uf', 'campo-endereco', 'dica-cep');
+  ligarBuscaCep('fin-cep', 'fin-cidade', 'fin-uf', 'fin-endereco', null);
+
+  // ===== Responsável financeiro: mostra/esconde e alterna obrigatoriedade =====
+  var camposFinanceiro = document.querySelectorAll('#bloco-financeiro [name]');
+  var checkFinMesmo = document.getElementById('fin-mesmo');
+  function atualizarBlocoFinanceiro() {
+    var diferente = !checkFinMesmo.checked;
+    document.getElementById('bloco-financeiro').style.display = diferente ? 'block' : 'none';
+    camposFinanceiro.forEach(function (c) {
+      if (c.name === 'fin_profissao') return; // opcional
+      c.required = diferente;
+    });
+  }
+  checkFinMesmo.addEventListener('change', atualizarBlocoFinanceiro);
+  atualizarBlocoFinanceiro();
+
+  // ===== Débito automático: mostra/esconde dados bancários =====
+  var selectPagamento = document.getElementById('pagamento-forma');
+  var blocoDebito = document.getElementById('bloco-debito');
+  var camposDebito = blocoDebito.querySelectorAll('[name]');
+  selectPagamento.addEventListener('change', function () {
+    var ehDebito = selectPagamento.value === 'Débito automático em conta';
+    blocoDebito.classList.toggle('aberto', ehDebito);
+    camposDebito.forEach(function (c) { c.required = ehDebito; });
+  });
+
+  // ===== Mostra/esconde campos condicionais de saúde conforme resposta sim/não =====
+  document.querySelectorAll('.radios input[type=radio]').forEach(function (r) {
+    r.addEventListener('change', function () {
+      var bloco = document.querySelector('.cond[data-cond="' + r.name + '"]');
+      if (bloco) bloco.classList.toggle('aberto', r.value === 'sim' && r.checked);
+    });
+  });
+
+  // ===== Envio =====
+  var overlay = document.getElementById('overlay');
+  document.getElementById('formulario').addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var botao = document.getElementById('botao');
+    var erro = document.getElementById('erro');
+    botao.disabled = true;
+    botao.textContent = 'Gerando documento...';
+    erro.style.display = 'none';
+    overlay.classList.add('aberto');
+
+    var fd = new FormData(e.target);
+    var dados = {};
+    fd.forEach(function (valor, chave) {
+      if (dados[chave] !== undefined) {
+        if (!Array.isArray(dados[chave])) dados[chave] = [dados[chave]];
+        dados[chave].push(valor);
+      } else {
+        dados[chave] = valor;
+      }
+    });
+    ['doencas_contagiosas', 'doencas_cronicas', 'condicoes', 'atendimentos'].forEach(function (c) {
+      if (dados[c] === undefined) dados[c] = [];
+      else if (!Array.isArray(dados[c])) dados[c] = [dados[c]];
+    });
+    dados.fin_mesmo = checkFinMesmo.checked ? 'sim' : 'nao';
+
+    try {
+      var resposta = await fetch('/api/enviar', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(dados)
+      });
+      var json = await resposta.json();
+      if (!resposta.ok) throw new Error(json.erro || 'Erro ao gerar o documento.');
+
+      document.getElementById('overlay-carregando').style.display = 'none';
+      document.getElementById('overlay-sucesso').style.display = 'block';
+      document.getElementById('link-assinatura').href = json.link;
+      setTimeout(function () { window.location.href = json.link; }, 1500);
+    } catch (err) {
+      overlay.classList.remove('aberto');
+      erro.textContent = err.message;
+      erro.style.display = 'block';
+      botao.disabled = false;
+      botao.textContent = 'Concluir e assinar contrato';
+    }
+  });
+</script>
+</body>
+</html>

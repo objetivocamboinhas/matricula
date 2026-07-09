@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 11pt; color: #000; margin: 40px 50px; line-height: 1.45; }
+  h1 { font-size: 13pt; text-align: center; text-transform: uppercase; margin-bottom: 22px; }
+  h2 { font-size: 11.5pt; text-transform: uppercase; margin: 20px 0 6px; }
+  .campo { margin: 2px 0; }
+  .rotulo { font-weight: bold; }
+  .obs { font-size: 9.5pt; font-style: italic; margin: 6px 0 10px; }
+  .item { margin-top: 10px; text-align: justify; }
+  .assinatura { margin-top: 55px; text-align: center; }
+  .linha-ass { border-top: 1px solid #000; width: 60%; margin: 0 auto; padding-top: 4px; }
+  .quebra { page-break-before: always; }
+  hr { border: none; border-top: 1px solid #999; margin: 14px 0; }
+</style>
+</head>
+<body>
+
+<h1>Contrato de Prestação de Serviços Educacionais — Rematrícula</h1>
+
+<p class="item">Pelo presente instrumento particular, de um lado <strong>INSTITUTO CULTURAL AUTOR DA VIDA LTDA.</strong> (COLÉGIO OBJETIVO CAMBOINHAS), inscrito no CNPJ nº 22.477.568/0001-30, com sede na Rua Professor Álvaro Caetano, n.º 908, Camboinhas, Niterói – RJ, CEP 24.358-640, doravante denominado <strong>CONTRATADA</strong>, e de outro lado o(a) responsável financeiro abaixo qualificado, doravante denominado <strong>CONTRATANTE</strong>, têm entre si justo e contratado o presente Contrato de Prestação de Serviços Educacionais, referente à renovação de matrícula (rematrícula) do(a) aluno(a) identificado(a) abaixo, mediante as cláusulas e condições seguintes.</p>
+
+<h2>1. Partes</h2>
+<p class="campo"><span class="rotulo">Aluno(a):</span> {{aluno_nomealuno}} &nbsp; <span class="rotulo">Nascimento:</span> {{aluno_nascimento}}</p>
+<p class="campo"><span class="rotulo">Matrícula atual:</span> {{aluno_matriculaanterior}} &nbsp; <span class="rotulo">Série atual:</span> {{aluno_serieatual}}</p>
+<p class="campo"><span class="rotulo">CONTRATANTE (responsável financeiro):</span> {{fin_nome}}</p>
+<p class="campo"><span class="rotulo">CPF:</span> {{fin_cpf}} &nbsp; <span class="rotulo">RG:</span> {{fin_rg}} &nbsp; <span class="rotulo">Órgão exp.:</span> {{fin_expedidor}} &nbsp; <span class="rotulo">Profissão:</span> {{fin_profissao}}</p>
+<p class="campo"><span class="rotulo">Endereço:</span> {{fin_endereco}}, {{fin_cidade}}/{{fin_uf}}, CEP {{fin_cep}}</p>
+<p class="campo"><span class="rotulo">Telefone:</span> {{fin_telefone}} &nbsp; <span class="rotulo">E-mail:</span> {{fin_email}}</p>
+
+<h2>2. Objeto</h2>
+<p class="item">A CONTRATADA se obriga a prestar ao aluno(a) acima identificado(a) serviços educacionais referentes à série/ano <strong>{{aluno_serienova}}</strong>, no turno <strong>{{aluno_turno}}</strong>, durante o ano letivo seguinte, conforme o projeto pedagógico e o calendário escolar da instituição.</p>
+
+<h2>3. Valor e Forma de Pagamento</h2>
+<p class="item">O valor da anuidade será pago pelo CONTRATANTE em <strong>{{pagamento_parcelas}}</strong> parcelas mensais no valor de <strong>{{pagamento_valor}}</strong> cada, com vencimento todo dia <strong>{{pagamento_vencimento}}</strong>, por meio de <strong>{{pagamento_forma}}</strong>.</p>
+<p class="campo"><span class="rotulo">Concorre a desconto de pontualidade:</span> {{pagamento_desconto}}</p>
+<p class="campo"><span class="rotulo">Dados bancários para débito automático (quando aplicável):</span> Banco {{debito_banco}}, Agência {{debito_agencia}}, Conta {{debito_conta}}, Titular {{debito_titular}}</p>
+<p class="obs">OBS: O atraso no pagamento sujeitará o CONTRATANTE a multa, juros e correção monetária nos termos da legislação vigente, sem prejuízo das demais medidas cabíveis para cobrança do débito.</p>
+
+<h2>4. Reajuste</h2>
+<p class="item">Os valores poderão ser reajustados anualmente, na renovação do contrato, conforme variação de custos e índices oficiais aplicáveis aos serviços educacionais, sendo o CONTRATANTE previamente comunicado.</p>
+
+<h2>5. Cancelamento e Rescisão</h2>
+<p class="item">O CONTRATANTE poderá solicitar o cancelamento da matrícula a qualquer tempo, mediante comunicação por escrito à Secretaria Escolar, respeitadas as condições e prazos previstos no regimento interno da CONTRATADA e na legislação aplicável, inclusive quanto a eventuais valores já devidos ou proporcionais ao período de frequência.</p>
+
+<h2>6. Proteção de Dados (LGPD)</h2>
+<p class="item">O CONTRATANTE está ciente de que os dados pessoais e, quando aplicável, dados sensíveis fornecidos neste instrumento e nos termos anexos serão tratados pela CONTRATADA exclusivamente para as finalidades educacionais, administrativas e de segurança do(a) aluno(a), em conformidade com a Lei nº 13.709/2018 (LGPD), podendo ser exercidos os direitos de acesso, retificação e exclusão nos termos da lei, desde que isso não conflite com obrigações legais ou a continuidade da prestação do serviço educacional.</p>
+
+<h2>7. Foro</h2>
+<p class="item">Fica eleito o foro da Comarca de Niterói/RJ para dirimir quaisquer questões oriundas do presente contrato, com renúncia a qualquer outro, por mais privilegiado que seja.</p>
+
+<p class="item" style="text-align:center; margin-top:28px;">{{getdate}}</p>
+
+<div class="assinatura">
+  <p class="linha-ass">{{fin_nome}}<br><span style="font-size:9.5pt;">Responsável financeiro (CONTRATANTE)</span></p>
+</div>
+
+<div class="quebra"></div>
+
+<h1>Termo de Declaração de Saúde</h1>
+
+<p class="campo"><span class="rotulo">Aluno(a):</span> {{aluno_nomealuno}}</p>
+<p class="campo"><span class="rotulo">Pai/Mãe ou Responsável:</span> {{respa_nome}}</p>
+<p class="campo"><span class="rotulo">Sexo:</span> {{aluno_sexo}} &nbsp; <span class="rotulo">Tipo Sanguíneo e F. RH:</span> {{aluno_tiposg}} &nbsp; <span class="rotulo">Plano de saúde:</span> {{aluno_planodesaude}}</p>
+<p class="campo"><span class="rotulo">Tipo:</span> {{aluno_planotipo}} &nbsp; <span class="rotulo">N.º Carteira:</span> {{aluno_planonumero}} &nbsp; <span class="rotulo">Médico:</span> {{aluno_medico}} &nbsp; <span class="rotulo">Tels.:</span> {{aluno_medicotel}}</p>
+
+<p class="item"><strong>Em situação de emergência, não sendo localizados os pais ou responsáveis, procurar:</strong></p>
+<p class="campo"><span class="rotulo">Nome 1:</span> {{parentesco1_nome}} &nbsp; <span class="rotulo">Parentesco:</span> {{parentesco1_tipo}} &nbsp; <span class="rotulo">Telefone:</span> {{parentesco1_tel}}</p>
+<p class="campo"><span class="rotulo">Nome 2:</span> {{parentesco2_nome}} &nbsp; <span class="rotulo">Parentesco:</span> {{parentesco2_tipo}} &nbsp; <span class="rotulo">Telefone:</span> {{parentesco2_tel}}</p>
+
+<p class="item">DECLARO, sob as penas do art. 299 do Código Penal Brasileiro, neste ato, para absoluta validade do aqui disposto, que são inteiramente verdadeiras as informações de saúde do(a) aluno(a) fornecidas a seguir:</p>
+
+<p class="item"><strong>1)</strong> Em caso de febre alta, ministrar: {{aluno_febre}} &nbsp; <span class="rotulo">Dosagem:</span> {{aluno_febreremedio}}</p>
+
+<p class="item"><strong>2)</strong> Faz uso regular de algum medicamento? <strong>{{medicamentosn}}</strong> &nbsp; <span class="rotulo">Qual(ais)?</span> {{aluno_medicamento}}</p>
+<p class="obs">OBS: O responsável legal está ciente de que o(a) aluno(a) não deverá trazer para a escola remédios, sendo certo que se houver recomendação médica para que o(a) aluno(a) use determinada medicação durante o horário escolar, a medicação deverá conter rótulo, bem como estar acompanhada de receita médica e de orientação por escrito do responsável quanto aos horários e dosagem.</p>
+
+<p class="item"><strong>3)</strong> Faz algum tipo de tratamento médico? <strong>{{tratamentosn}}</strong> &nbsp; <span class="rotulo">Qual(ais)?</span> {{tratamento_qual}}</p>
+
+<p class="item"><strong>4)</strong> É alérgico? <strong>{{alergicosn}}</strong> &nbsp; <span class="rotulo">Especificar:</span> {{alergico_texto}}</p>
+
+<hr>
+
+<p class="item"><strong>5)</strong> Já contraiu alguma dessas doenças contagiosas? <strong>{{doencacontagiosasn}}</strong><br>
+{{doencas_contagiosas}}<br>
+<span class="rotulo">Outras:</span> {{doenca_outras}} &nbsp; <span class="rotulo">Quando:</span> {{doencas_quando}}</p>
+
+<p class="item"><strong>6)</strong> Possui doença congênita? <strong>{{doencacongenitasn}}</strong> &nbsp; <span class="rotulo">Qual?</span> {{doencacongenita_qual}}</p>
+
+<p class="item"><strong>7)</strong> Possui alguma dessas doenças crônicas? <strong>{{doencacronicasn}}</strong><br>
+{{doencas_cronicas}}<br>
+<span class="rotulo">Dependente de insulina?</span> <strong>{{insulinasn}}</strong><br>
+<span class="rotulo">Outras:</span> {{cronica_outras}}</p>
+
+<p class="item"><strong>8)</strong> O(A) Aluno(a) apresenta alguma condição especial? <strong>{{condicaoespecialsn}}</strong><br>
+{{condicoes}}<br>
+<span class="rotulo">Outras condições que requeiram cuidados especiais — Especificar:</span> {{condicao_especificar}}</p>
+<p class="obs">OBS: É indispensável e obrigatória a apresentação do laudo médico, podendo a Instituição de Ensino, sempre que se fizer necessário, requerer laudos de saúde do(a) Aluno(a), fornecidos por especialistas, cujos resultados sejam imprescindíveis para: a elaboração do Plano Educacional Individualizado - PEI, o desenvolvimento pedagógico do aluno e para um maior aproveitamento de suas competências.</p>
+
+<p class="item"><strong>9)</strong> Faz algum desses atendimentos? <strong>{{atendimentosn}}</strong><br>
+{{atendimentos}}<br>
+<span class="rotulo">Há quanto tempo?</span> {{atendimento_tempo}}</p>
+<p class="obs">OBS: Caso positivo, fornecer ao Colégio a avaliação do profissional.</p>
+
+<p class="item"><strong>10)</strong> Outras informações consideradas importantes pelo Responsável:<br>{{outras_informacoes}}</p>
+
+<p class="item"><strong>11)</strong> Em caso de urgência, o(a) Aluno(a) poderá ser levado(a) preferencialmente para qual hospital?<br>{{hospital_preferencia}}</p>
+<p class="obs">OBS: Não havendo indicação por escrito de hospital ou, diante da urgência, não sendo possível encaminhar o(a) Aluno(a) à unidade estipulada, será levado(a) à unidade de saúde mais próxima ou a qualquer outra que tenha condições de efetuar o atendimento adequado.</p>
+
+<p class="item">Por fim, declaro que o(a) aluno(a) <strong>{{aluno_nomealuno}}</strong> <strong>{{atividadefisicasn}}</strong> deficiência ou doença que o(a) impeça de participar de algum tipo de atividade física, esportiva ou recreativa, bem como, me responsabilizo pela manutenção e cuidado de seu estado de saúde, obrigando-me, desde já, a manter informados a escola e o profissional de educação física que o atende a respeito de qualquer mazela ou deficiência que possua ou passe a apresentar.</p>
+
+<p class="item" style="text-align:center; margin-top:28px;">{{getdate}}</p>
+
+<div class="assinatura">
+  <p class="linha-ass">{{respa_nome}}<br><span style="font-size:9.5pt;">Responsável legal</span></p>
+</div>
+
+<div class="quebra"></div>
+
+<h1>Termo de Autorização para Veiculação de Nome, Imagem, Voz e Tarefas Pedagógicas</h1>
+
+<p class="item">Pelo presente instrumento, eu <strong>{{respa_nome}}</strong>, portador(a) da carteira de identidade n.º {{respa_rg}}, expedida pelo {{respa_expedidor}}, inscrito(a) no CPF sob o n.º {{respa_cpf}}, com endereço {{respa_endereco}}, {{respa_cidade}}, CEP {{respa_cep}}, {{respa_uf}}, responsável pelo(a) menor, aluno(a) <strong>{{aluno_nomealuno}}</strong> do INSTITUTO CULTURAL AUTOR DA VIDA LTDA., inscrito no CNPJ nº 22.477.568/0001-30, com sede na Rua Professor Álvaro Caetano, n.º 908, Camboinhas, Niterói – RJ, CEP: 24.358-640,</p>
+
+<p class="item" style="text-align:center; font-size:12pt;"><strong>( {{marca_autorizo}} ) AUTORIZO &nbsp;&nbsp;&nbsp; ( {{marca_nao_autorizo}} ) NÃO AUTORIZO</strong></p>
+
+<p class="item">o COLÉGIO OBJETIVO CAMBOINHAS, a qualquer tempo, efetuar a captura, guarda, manipulação, edição e uso da imagem, voz e tarefas pedagógicas, para fins de identificação, registro de atividades, acervo histórico, uso institucional, educativo e social, incluindo os eventos promovidos pelo colégio CONTRATADO, inclusive todos aqueles descriminados no calendário escolar, para divulgação e exposição nos perfis oficiais e mídias sociais do CONTRATADO, website ou portal da Internet, Intranet, quadro de avisos, Revista e/ou Jornal Escolar ou similar, vídeo para apresentação aos pais e responsáveis legais, entre outros conteúdos que possam ser criados ou produzidos em razão da atividade educacional.</p>
+
+<p class="item">O COLÉGIO OBJETIVO CAMBOINHAS poderá, em caso de atividades pedagógicas remotas, gravar e fazer uso, a título gratuito, do nome, imagem, voz e depoimentos do menor supracitado, bem como sua participação, em ambiente virtual e nas mídias e plataformas digitais (sítio eletrônico, redes sociais, etc.) da instituição escolar, destinadas a divulgação, veiculação e a participação nas aulas e trabalhos remotos, sem quaisquer ônus e restrições, desde que preservada a sua finalidade.</p>
+
+<p class="item">Em nenhuma hipótese, entretanto, poderá a imagem ser utilizada de maneira contrária à moral, aos bons costumes ou a ordem pública. A presente autorização é concedida a título gratuito, abrangendo o uso do nome, da imagem, voz e tarefas pedagógicas mencionadas em todo o território nacional e no exterior, para a divulgação de campanhas promocionais e institucionais internas ou externas. Estou ciente de que o uso de imagem para outros fins que tenham cunho publicitário e/ou promocional será feito sempre por prazo determinado e mediante a assinatura de Termo de Autorização específico assinado previamente pelo CONTRATANTE e regido por seus dispositivos e pela legislação nacional vigente.</p>
+
+<p class="item">Neste ato, tenho ciência e autorizo a coleta, armazenamento e tratamento de dados, sensíveis ou não, no registro das atividades pedagógicas e eventos realizados conforme descrito no calendário escolar, presenciais ou remotas, conforme as diretrizes da política adotada pela CONTRATADA, em observância as disposições contidas na Lei Nº 13709/2018, bem como o compartilhamento dos mesmos, quando necessários, com terceiros parceiros da CONTRATADA no apoio e melhoria na prestação dos serviços educacionais. Declaro ainda ter ciência de que sou livre para solicitar o acesso, a retificação e exclusão destes dados, a qualquer momento, desde que eventual solicitação não conflite com as exigências legais ou impossibilitem a continuidade da prestação do serviço educacional.</p>
+
+<p class="item">Por esta ser a expressão da minha vontade, declaro que <strong>{{autoriza}}</strong> o uso acima descrito, referente ao menor supracitado, sem que nada haja a ser reclamado a título de direitos conexos à imagem, voz, som, tarefas pedagógicas, depoimentos e participações ora autorizados ou a qualquer outro, firmando o presente Termo de Autorização.</p>
+
+<p class="item" style="text-align:center; margin-top:28px;">{{getdate}}</p>
+
+<div class="assinatura">
+  <p class="linha-ass">{{respa_nome}}<br><span style="font-size:9.5pt;">Responsável legal</span></p>
+</div>
+
+</body>
+</html>
